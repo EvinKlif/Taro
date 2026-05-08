@@ -1,0 +1,448 @@
+/* CardOfDay.css */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+/* ─── Variables ───────────────────────────────────────────────────────────── */
+:root {
+  --cod-gold:       #c8b97a;
+  --cod-gold-dim:   rgba(200,185,122,0.35);
+  --cod-bg-dark:    #1a0a2e;
+  --cod-panel-bg:   rgba(20, 10, 42, 0.82);
+  --cod-cream:      #f0e8d0;
+  --cod-text:       #d8ccaa;
+  --cod-text-dim:   #8a7a5a;
+
+  /* ── THE KEY CONSTRAINT: panel height is always fixed ── */
+  --cod-panel-h:    clamp(320px, 46vh, 520px);
+
+  /* Collapsed width = just enough for the card thumbnail */
+  --cod-collapsed-w: clamp(120px, 16vw, 200px);
+
+  /* Expanded width */
+  --cod-expanded-w: clamp(480px, 68vw, 960px);
+
+  /* Card image column width inside expanded panel */
+  --cod-img-col:    clamp(160px, 20vw, 260px);
+
+  --cod-radius:     10px;
+  --cod-transition: 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* ─── Wrapper ─────────────────────────────────────────────────────────────── */
+.cod-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2vh, 22px);
+
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ─── Panel ───────────────────────────────────────────────────────────────── */
+.cod-panel {
+  position: relative;
+  height: var(--cod-panel-h);
+  width: var(--cod-collapsed-w);
+  background: var(--cod-panel-bg);
+  border: 1px solid var(--cod-gold-dim);
+  border-radius: var(--cod-radius);
+  box-shadow:
+    0 0 40px rgba(200, 185, 122, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+
+  transition: width var(--cod-transition), border-color var(--cod-transition);
+}
+
+.cod-panel--expanded {
+  width: var(--cod-expanded-w);
+  border-color: rgba(200, 185, 122, 0.5);
+}
+
+/* ─── Collapsed: card back thumbnail ─────────────────────────────────────── */
+.cod-thumb {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1.2vw, 14px);
+  opacity: 1;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.cod-thumb--hidden {
+  opacity: 0;
+}
+
+.cod-back-svg {
+  height: 100%;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: var(--cod-radius);
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.cod-back-svg--dimmed {
+  opacity: 0.35;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3)) grayscale(0.5);
+}
+
+.cod-back-svg--selected {
+  filter: drop-shadow(0 0 18px rgba(200,185,122,0.7)) drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+/* ─── Choose inner: 3 cards to pick ──────────────────────────────────────── */
+.cod-choose-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vh, 24px);
+  padding: clamp(16px, 2vw, 32px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.cod-choose-inner--visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Hide choosing view once a card is picked (revealed phase) */
+.cod-choose-inner--hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.cod-choose-prompt {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: 0.3em;
+  color: var(--cod-gold);
+  opacity: 0.75;
+  margin: 0;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ─── Row of 3 pick cards ─────────────────────────────────────────────────── */
+.cod-cards-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.5vw, 40px);
+  flex: 1;
+  width: 100%;
+}
+
+/* ─── Individual pick card button ─────────────────────────────────────────── */
+.cod-card-pick {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  /* Height fills the row, width by aspect ratio */
+  height: clamp(160px, 72%, 380px);
+  aspect-ratio: 200 / 340;
+  flex-shrink: 0;
+
+  /* Entrance animation */
+  opacity: 0;
+  transform: translateY(18px);
+  animation: codCardIn 0.45s ease forwards;
+
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.3s ease;
+}
+
+@keyframes codCardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cod-card-pick:hover:not(:disabled) {
+  transform: translateY(-8px) scale(1.04);
+  filter: drop-shadow(0 12px 28px rgba(200,185,122,0.35));
+  z-index: 2;
+}
+
+.cod-card-pick:active:not(:disabled) {
+  transform: translateY(-4px) scale(1.01);
+}
+
+.cod-card-pick:disabled {
+  cursor: default;
+}
+
+/* Chosen card lifts and glows */
+.cod-card-pick--chosen {
+  transform: translateY(-14px) scale(1.08) !important;
+  z-index: 3;
+  filter: drop-shadow(0 0 24px rgba(200,185,122,0.65)) !important;
+  animation: codChosenPulse 0.6s ease forwards;
+}
+
+@keyframes codChosenPulse {
+  0%   { transform: translateY(-14px) scale(1.08); }
+  40%  { transform: translateY(-20px) scale(1.11); }
+  100% { transform: translateY(-14px) scale(1.08); }
+}
+
+/* Unchosen cards fade back */
+.cod-card-pick--unchosen {
+  transform: translateY(4px) scale(0.94) !important;
+  pointer-events: none;
+}
+
+/* Card number badge */
+.cod-card-pick__num {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(9px, 0.85vw, 11px);
+  letter-spacing: 0.2em;
+  color: var(--cod-gold);
+  opacity: 0.5;
+}
+
+/* ─── Expanded inner layout: [text | image] ───────────────────────────────── */
+.cod-expanded-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.cod-expanded-inner--visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── Left: text info ─────────────────────────────────────────────────────── */
+.cod-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(20px, 2.8vw, 40px) clamp(20px, 3vw, 44px);
+  border-left: 1px solid var(--cod-gold-dim);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cod-gold-dim) transparent;
+}
+
+.cod-info::-webkit-scrollbar { width: 4px; }
+.cod-info::-webkit-scrollbar-track { background: transparent; }
+.cod-info::-webkit-scrollbar-thumb { background: var(--cod-gold-dim); border-radius: 4px; }
+
+.cod-info__eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(9px, 0.9vw, 11px);
+  letter-spacing: 0.35em;
+  color: var(--cod-gold);
+  opacity: 0.7;
+  margin: 0 0 clamp(6px, 1vh, 10px);
+  text-transform: uppercase;
+}
+
+.cod-info__name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(16px, 2vw, 28px);
+  font-weight: 700;
+  color: var(--cod-gold);
+  margin: 0 0 clamp(8px, 1.2vh, 14px);
+  line-height: 1.15;
+  text-shadow: 0 0 20px rgba(200,185,122,0.3);
+}
+
+.cod-info__rule {
+  width: clamp(32px, 4vw, 56px);
+  height: 1px;
+  background: var(--cod-gold-dim);
+  margin-bottom: clamp(8px, 1.2vh, 14px);
+}
+
+.cod-info__description {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.75;
+  color: var(--cod-text);
+  margin: 0;
+}
+
+/* ─── Right: card image ───────────────────────────────────────────────────── */
+.cod-image-wrap {
+  width: var(--cod-img-col);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #2a1a4a 0%, #120820 100%);
+  padding: clamp(8px, 1vw, 14px);
+}
+
+.cod-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: calc(var(--cod-radius) - 2px);
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+/* ─── Loading spinner ─────────────────────────────────────────────────────── */
+.cod-spinner {
+  width: clamp(24px, 2.5vw, 34px);
+  height: clamp(24px, 2.5vw, 34px);
+  border: 2px solid transparent;
+  border-top-color: var(--cod-gold);
+  border-right-color: rgba(200,185,122,0.3);
+  border-radius: 50%;
+  animation: codSpin 0.8s linear infinite;
+}
+
+@keyframes codSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Error ───────────────────────────────────────────────────────────────── */
+.cod-error {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(12px, 1vw, 14px);
+  color: #e07070;
+  text-align: center;
+  background: rgba(180,40,40,0.12);
+  border: 1px solid rgba(180,40,40,0.25);
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin: 0;
+}
+
+/* ─── Button ──────────────────────────────────────────────────────────────── */
+.cod-btn {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cod-gold);
+  background: transparent;
+  border: 1px solid var(--cod-gold-dim);
+  border-radius: 4px;
+  padding: clamp(9px, 1.1vh, 13px) clamp(22px, 2.5vw, 36px);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    background   0.3s ease,
+    box-shadow   0.3s ease,
+    transform    0.15s ease;
+}
+
+.cod-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(200,185,122,0.12) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.45s ease;
+}
+
+.cod-btn:hover:not(:disabled)::before {
+  transform: translateX(100%);
+}
+
+.cod-btn:hover:not(:disabled) {
+  border-color: var(--cod-gold);
+  box-shadow: 0 0 16px rgba(200,185,122,0.2);
+}
+
+.cod-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cod-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cod-btn-spinner {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(200,185,122,0.25);
+  border-top-color: var(--cod-gold);
+  border-radius: 50%;
+  animation: codSpin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+/* ─── 2K / 4K scaling ────────────────────────────────────────────────────── */
+@media (min-width: 2000px) {
+  :root {
+    --cod-panel-h:      clamp(460px, 44vh, 600px);
+    --cod-collapsed-w:  clamp(180px, 14vw, 260px);
+    --cod-expanded-w:   clamp(700px, 65vw, 1200px);
+    --cod-img-col:      clamp(200px, 18vw, 300px);
+  }
+}
+
+@media (min-width: 3000px) {
+  :root {
+    --cod-panel-h:      clamp(560px, 40vh, 740px);
+    --cod-collapsed-w:  clamp(220px, 12vw, 340px);
+    --cod-expanded-w:   clamp(900px, 58vw, 1600px);
+    --cod-img-col:      clamp(260px, 14vw, 400px);
+  }
+}
+
+/* ─── Mobile ──────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  :root {
+    --cod-panel-h:      clamp(180px, 35vw, 240px);
+    --cod-collapsed-w:  clamp(100px, 28vw, 150px);
+    --cod-expanded-w:   calc(100vw - 32px);
+    --cod-img-col:      clamp(90px, 24vw, 130px);
+  }
+
+  .cod-wrapper {
+    top: 50%;
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .cod-card-pick {
+    height: clamp(100px, 55%, 180px);
+  }
+
+  .cod-card-pick__num {
+    bottom: -18px;
+  }
+}

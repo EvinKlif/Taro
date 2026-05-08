@@ -1,0 +1,119 @@
+/* App.css - ГЛОБАЛЬНЫЕ СТИЛИ */
+
+/* 1. RESET - сбрасываем дефолтные стили браузера */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Убираем маркеры списков */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 3. Убираем подчеркивание у ссылок */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 4. Делаем изображения адаптивными */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 5. Наследуем шрифты для форм */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 6. Убираем стандартную кнопку у number input */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 7. Базовые настройки body */
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  line-height: 0;
+  font-weight: 400;
+  color: #213547;
+  background-color: #b8b8b8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 8. CSS переменные (тема) */
+:root {
+  /* Цвета */
+  --primary-color: #646cff;
+  --secondary-color: #535bf2;
+  --text-color: #213547;
+  --text-light: #6c757d;
+  --background: #ffffff;
+  --background-alt: #f9f9f9;
+  --border-color: #e9ecef;
+  --error-color: #dc3545;
+  --success-color: #28a745;
+  
+  /* Тени */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  
+  /* Шрифты */
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  
+  /* Отступы */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  
+  /* Скругления */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  
+  /* Transition */
+  --transition: all 0.3s ease;
+}
+
+/* 9. Скролл для модальных окон */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 10. Убираем outline для мыши, но оставляем для клавиатуры */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

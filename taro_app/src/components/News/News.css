@@ -1,0 +1,440 @@
+/* ================================================
+   News.css — Tarot site, cosmic dark theme
+   Matches the deep space / nebula main page style
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+/* ---- Variables ---- */
+:root {
+  --c-bg:           #05040e;
+  --c-card:         rgba(255, 255, 255, 0.04);
+  --c-card-border:  rgba(255, 255, 255, 0.08);
+  --c-card-hover:   rgba(255, 255, 255, 0.07);
+  --c-border-hover: rgba(255, 255, 255, 0.16);
+
+  --c-text:         rgba(240, 235, 255, 0.92);
+  --c-muted:        rgba(180, 170, 210, 0.55);
+  --c-hint:         rgba(140, 130, 170, 0.35);
+
+  --c-violet:       #b89fff;
+  --c-violet-dim:   rgba(155, 120, 255, 0.15);
+  --c-violet-border:rgba(155, 120, 255, 0.25);
+
+  --c-blue:         #7fb8ff;
+  --c-blue-dim:     rgba(80, 140, 255, 0.12);
+  --c-blue-border:  rgba(80, 140, 255, 0.22);
+
+  --c-rose:         #ff9ec8;
+  --c-rose-dim:     rgba(220, 90, 150, 0.12);
+  --c-rose-border:  rgba(220, 90, 150, 0.22);
+
+  --c-teal:         #7effd4;
+  --c-teal-dim:     rgba(60, 210, 170, 0.12);
+  --c-teal-border:  rgba(60, 210, 170, 0.22);
+
+  --font-serif:     'Cormorant Garamond', Georgia, serif;
+  --font-sans:      'Inter', system-ui, sans-serif;
+
+  --radius:         16px;
+  --radius-sm:      10px;
+  --radius-pill:    100px;
+  --transition:     0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-top-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(155, 120, 255, 0.18) 30%,
+    rgba(180, 150, 255, 0.35) 50%,
+    rgba(155, 120, 255, 0.18) 70%,
+    transparent 100%
+  );
+}
+
+
+/* ---- Section ---- */
+.news-section {
+  position: relative;
+  background: var(--c-bg);
+  padding: 96px 0 112px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+/* Subtle nebula glow matching the header image */
+.news-nebula {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 40% at 20% 60%, rgba(70, 50, 160, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 75% 30%, rgba(100, 40, 140, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 80%, rgba(40, 20, 90, 0.15) 0%, transparent 60%);
+}
+
+/* ---- Container ---- */
+.news-container {
+  position: relative;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+  z-index: 1;
+}
+
+/* ---- Header ---- */
+.news-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.news-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.news-divider--bottom {
+  margin-top: 64px;
+  margin-bottom: 0;
+}
+
+.news-divider-line {
+  display: block;
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180, 150, 255, 0.3), transparent);
+}
+
+.news-divider-symbol {
+  font-size: 16px;
+  color: rgba(180, 150, 255, 0.5);
+  letter-spacing: 0.05em;
+}
+
+.news-title {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--c-text);
+  margin: 0 0 14px;
+  line-height: 1.15;
+}
+
+.news-subtitle {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--c-muted);
+  max-width: 460px;
+  margin: 0 auto;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Filters ---- */
+.news-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 44px;
+}
+
+.filter-btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 7px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--c-card-border);
+  background: transparent;
+  color: var(--c-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: rgba(180, 150, 255, 0.3);
+  color: var(--c-text);
+  background: rgba(120, 80, 200, 0.08);
+}
+
+.filter-btn--active {
+  border-color: rgba(180, 150, 255, 0.4);
+  color: var(--c-violet);
+  background: rgba(120, 80, 200, 0.12);
+}
+
+/* ---- Empty ---- */
+.news-empty {
+  text-align: center;
+  color: var(--c-hint);
+  font-size: 14px;
+  padding: 60px 0;
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+/* ---- Grid ---- */
+.news-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.news-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---- Card base ---- */
+.news-card {
+  position: relative;
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.news-card:hover {
+  border-color: var(--c-border-hover);
+  background: var(--c-card-hover);
+  transform: translateY(-2px);
+}
+
+/* Glow orb inside card */
+.news-card__glow {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 80, 200, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.news-card:hover .news-card__glow {
+  opacity: 1.4;
+}
+
+.news-card__glow--sm {
+  width: 100px;
+  height: 100px;
+  top: -20px;
+  right: -20px;
+  background: radial-gradient(circle, rgba(100, 60, 180, 0.1) 0%, transparent 70%);
+}
+
+/* ---- Featured card ---- */
+.news-card--featured {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Arcana badge top-right */
+.news-card__arcana {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+.arcana-symbol {
+  font-size: 22px;
+  color: rgba(180, 150, 255, 0.5);
+  line-height: 1;
+}
+
+.arcana-name {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  font-style: italic;
+  color: var(--c-hint);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* ---- Card body ---- */
+.news-card__body {
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.news-card--small .news-card__body {
+  padding: 20px 22px 18px;
+  gap: 8px;
+}
+
+/* ---- Meta row ---- */
+.news-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.news-symbol {
+  font-size: 14px;
+  color: rgba(180, 150, 255, 0.4);
+}
+
+.news-date {
+  font-size: 11px;
+  color: var(--c-hint);
+  letter-spacing: 0.04em;
+}
+
+/* ---- Category badges ---- */
+.news-cat {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.cat--violet {
+  background: var(--c-violet-dim);
+  color: var(--c-violet);
+  border: 1px solid var(--c-violet-border);
+}
+
+.cat--blue {
+  background: var(--c-blue-dim);
+  color: var(--c-blue);
+  border: 1px solid var(--c-blue-border);
+}
+
+.cat--rose {
+  background: var(--c-rose-dim);
+  color: var(--c-rose);
+  border: 1px solid var(--c-rose-border);
+}
+
+.cat--teal {
+  background: var(--c-teal-dim);
+  color: var(--c-teal);
+  border: 1px solid var(--c-teal-border);
+}
+
+/* ---- Card title ---- */
+.news-card__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--c-text);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.news-card__title--sm {
+  font-size: 17px;
+}
+
+/* ---- Card description ---- */
+.news-card__desc {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--c-muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-card__desc--sm {
+  font-size: 13px;
+  -webkit-line-clamp: 2;
+}
+
+/* ---- Read link ---- */
+.news-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(180, 150, 255, 0.65);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-top: auto;
+  transition: color var(--transition), gap var(--transition);
+}
+
+.news-card__link:hover {
+  color: var(--c-violet);
+  gap: 10px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-secondary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 580px) {
+  .news-section {
+    padding: 64px 0 80px;
+  }
+
+  .news-container {
+    padding: 0 18px;
+  }
+
+  .news-secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .news-title {
+    font-size: 28px;
+  }
+
+  .filter-btn {
+    font-size: 11px;
+    padding: 6px 14px;
+  }
+}

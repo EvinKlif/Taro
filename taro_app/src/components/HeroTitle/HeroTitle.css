@@ -1,0 +1,179 @@
+/* ================================================
+   HeroTitle.css
+   Taro — serif, muted beige-grey
+   Mystery — large script, lavender-blue + glow
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Great+Vibes&display=swap');
+
+/* ── Keyframes ── */
+@keyframes ht-glow-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 30px rgba(172, 155, 235, 0.55),
+      0 0 80px rgba(140, 120, 215, 0.35),
+      0 0 140px rgba(120, 100, 200, 0.20),
+      0 2px 32px rgba(0, 0, 0, 0.55);
+    opacity: 0.92;
+  }
+  50% {
+    text-shadow:
+      0 0 50px rgba(185, 170, 245, 0.80),
+      0 0 110px rgba(155, 135, 230, 0.55),
+      0 0 200px rgba(130, 110, 215, 0.35),
+      0 0 300px rgba(110, 90, 200, 0.15),
+      0 2px 32px rgba(0, 0, 0, 0.55);
+    opacity: 1;
+  }
+}
+
+@keyframes ht-taro-fade-in {
+  from { opacity: 0; transform: translateY(-16px) letterSpacing 0.3em; }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ht-mystery-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.95); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes ht-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── Wrapper ── */
+.ht-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Aura glow behind the whole block */
+  filter: drop-shadow(0 0 60px rgba(150, 130, 220, 0.25));
+}
+
+/* ── Title stack ── */
+.ht-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ── Taro ── */
+.ht-taro {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(52px, 8vw, 96px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  /* Shimmer gradient instead of flat colour */
+  background: linear-gradient(
+    105deg,
+    rgba(195, 178, 162, 0.65) 0%,
+    rgba(220, 205, 188, 0.95) 35%,
+    rgba(235, 220, 202, 1.00) 50%,
+    rgba(220, 205, 188, 0.95) 65%,
+    rgba(195, 178, 162, 0.65) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation:
+    ht-shimmer 5s linear infinite,
+    ht-taro-fade-in 1s ease forwards;
+
+  line-height: 1;
+  margin-bottom: -0.14em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Mystery ── */
+.ht-mystery {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: clamp(90px, 15vw, 180px);
+  
+
+  /* Lavender-blue with a subtle shimmer */
+  background: linear-gradient(
+    120deg,
+    rgba(155, 148, 220, 0.85) 0%,
+    rgba(195, 188, 248, 1.00) 40%,
+    rgba(210, 200, 255, 1.00) 55%,
+    rgba(175, 165, 238, 0.90) 75%,
+    rgba(148, 138, 215, 0.80) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  
+  background-clip: text;
+
+  /* Pulsing glow (on the pseudo-element so it doesn't clip) */
+  position: relative;
+  z-index: 2;
+
+  animation:
+    ht-shimmer 6s linear infinite reverse,
+    ht-mystery-rise 1.2s 0.3s ease both;
+}
+
+/* Glow layer via ::after pseudo on the wrapper span */
+.ht-mystery::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  -webkit-text-fill-color: transparent;
+  /* repeated for safety */
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(18px) brightness(1.6);
+  opacity: 0.6;
+  z-index: -1;
+  animation: ht-glow-pulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Thin decorative rule between words ── */
+.ht-divider {
+  width: clamp(80px, 12vw, 160px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(195, 178, 162, 0.5) 30%,
+    rgba(172, 168, 230, 0.7) 70%,
+    transparent
+  );
+  margin: 0.18em 0 0.10em;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Tagline (optional small text) ── */
+.ht-sub {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(11px, 1.2vw, 15px);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(195, 178, 162, 0.55);
+  margin-top: 0.6em;
+  position: relative;
+  z-index: 1;
+  animation: ht-taro-fade-in 1.4s 0.8s ease both;
+}

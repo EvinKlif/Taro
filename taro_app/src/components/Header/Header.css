@@ -1,0 +1,75 @@
+.header {
+  width: 90%;
+  max-width: 1200px;
+  padding: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* возвращаем обратно */
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  width: 130px;
+  height: 200px; /* ← фиксируем высоту тоже! */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* на всякий случай — обрезаем всё, что вылезает */
+}
+
+/* Стили для изображения логотипа */
+.logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* ← ключевое свойство: вписывает изображение целиком, сохраняя пропорции */
+  display: block;
+}
+
+.header-wrapper {
+  position: absolute;
+  height: 80px;
+  top: 20px;
+  left: 50%;              /* ВАЖНО */
+  transform: translateX(-50%); /* центрируем */
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  z-index: 1000;
+}
+
+/* Лого */
+.logo {
+  width: 100px; /* фиксируем */
+}
+
+/* Навигация */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 60px; /* равномерные отступы */
+  flex: 1;
+}
+
+/* Ссылки */
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 22px;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #3b82f6;
+  text-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+}
