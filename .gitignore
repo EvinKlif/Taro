@@ -43,7 +43,7 @@ venv/
 env/
 .venv/
 ENV/
-
+space.mp4
 # Кэши Python
 __pycache__/
 *.py[cod]
