@@ -1,0 +1,51 @@
+services:
+  # --- FRONTEND (Vite + React) ---
+  frontend:
+    build: ./taro_app       # <--- ИЗМЕНЕНО ЗДЕСЬ
+    container_name: taro_frontend
+    volumes:
+      - ./taro_app:/app     # <--- ИЗМЕНЕНО ЗДЕСЬ
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://nginx/api
+    depends_on:
+      - backend
+    networks:
+      - taro_network
+
+  # --- BACKEND (FastAPI + SQLite + Alembic) ---
+  backend:
+    build: ./backend
+    container_name: taro_backend
+    volumes:
+      - ./backend:/app
+      - db_data:/app/data   # <-- Вот эта строка была с ошибкой
+    environment:
+      - DATABASE_URL=sqlite:///./data/app.db
+      - ANALYTICS_DB_URL=sqlite:///./data/analytics.db
+    entrypoint: ["/app/entrypoint.sh"]
+    networks:
+      - taro_network
+  # --- NGINX (Reverse Proxy) ---
+  nginx:
+    image: nginx:alpine
+    container_name: taro_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - taro_network
+
+volumes:
+  db_data:      # <-- Здесь должно быть двоеточие, и никакой тире (-) перед именем
+    driver: local
+
+networks:
+  taro_network:
+    driver: bridge
