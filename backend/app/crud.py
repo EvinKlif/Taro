@@ -44,7 +44,8 @@ async def create_card(db: AsyncSession, card_data: CardCreate) -> Card:
     new_card = Card(
         name=card_data.name,
         image_url=card_data.image_url,
-        description=card_data.description
+        description=card_data.description,
+        reversed_description=card_data.reversed_description  # <-- Добавлено
     )
     db.add(new_card)
     await db.commit()
@@ -64,6 +65,9 @@ async def update_card(db: AsyncSession, card_id: int, card_data: CardUpdate) -> 
         card.image_url = card_data.image_url
     if card_data.description is not None:
         card.description = card_data.description
+    # <-- Добавлено обновление перевернутого описания
+    if card_data.reversed_description is not None:
+        card.reversed_description = card_data.reversed_description
 
     await db.commit()
     await db.refresh(card)

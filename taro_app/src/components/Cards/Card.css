@@ -315,6 +315,10 @@
   transition: opacity 0.3s ease;
 }
 
+.cod-image.reversed {
+  transform: rotate(180deg);
+}
+
 /* ─── Loading spinner ─────────────────────────────────────────────────────── */
 .cod-spinner {
   width: clamp(24px, 2.5vw, 34px);

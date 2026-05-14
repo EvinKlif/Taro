@@ -1,4 +1,5 @@
 # app/main.py
+import random
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -167,18 +168,49 @@ async def delete_card_endpoint(
 
 
 # 5. ПОЛУЧИТЬ СЛУЧАЙНУЮ КАРТУ
-@app.get("/card/random", response_model=List[CardResponse])
+@app.get("/card/random")
 async def get_random_cards_endpoint(db: AsyncSession = Depends(get_db)):
-    """Get 3 random cards from database"""
-    cards = await get_random_cards(db, count=3)
+    """Get 3 random cards with reversal logic"""
 
-    if not cards:
-        raise HTTPException(
-            status_code=404,
-            detail="No cards found in database"
-        )
+    try:
+        # 1. Получаем карты
+        cards_list = await get_random_cards(db, count=3)
 
-    return cards
+        if not cards_list:
+            raise HTTPException(status_code=404, detail="No cards found")
+
+        result = []
+
+        # 2. Обрабатываем каждую карту
+        for card in cards_list:
+            # Генерируем случайный переворот
+            is_reversed = random.choice([True, False])
+
+            # Логика выбора описания
+            # Если карта перевернута И у нее заполнено поле reversed_description в БД
+            if is_reversed and card.reversed_description:
+                final_description = card.reversed_description
+            else:
+                final_description = card.description
+
+            # Создаем словарь вручную
+            card_dict = {
+                "id": card.id,
+                "name": card.name,
+                "image_url": card.image_url,
+                "description": final_description,
+                "is_reversed": is_reversed
+            }
+            result.append(card_dict)
+
+        return result
+
+    except Exception as e:
+        # Это поможет увидеть ошибку в терминале, если она еще есть
+        print(f"ERROR in /card/random: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 # 6. ПОЛУЧИТЬ ФОТО ПО ИМЕНИ

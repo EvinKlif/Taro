@@ -10,6 +10,7 @@ class Card(Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     image_url: Mapped[str] = mapped_column(String(500), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
+    reversed_description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     def __repr__(self):
         return f"<Card(id={self.id}, name='{self.name}')>"
